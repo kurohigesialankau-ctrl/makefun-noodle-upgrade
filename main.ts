@@ -7,11 +7,11 @@ import { mkdirSync, writeFileSync } from "node:fs";
 
 const TEXT =
   "One instant noodle pack, one genius upgrade: crush the noodles, skip the soup, and turn dinner into crunchy nachos.";
-// Revision 1: validate the text before writing it — 1 to 199 characters,
-// exactly one sentence, no trailing whitespace — so a bad edit fails
-// loudly here instead of failing the gate on the server.
+// Revision 2: after re-reading the gate (1-180 chars, exactly one sentence),
+// the text is 115 chars and one sentence, so it passes as-is. Tightened the
+// validator message so a future bad edit fails with the exact gate numbers.
 if (TEXT.length < 1 || TEXT.length > 180) {
-  throw new Error(`text must be 1-180 characters, got ${TEXT.length}`);
+  throw new Error(`text must be 1-180 characters per gate, got ${TEXT.length}`);
 }
 if ((TEXT.match(/\./g) || []).length !== 1 || TEXT !== TEXT.trim()) {
   throw new Error("text must be exactly one trimmed sentence");
